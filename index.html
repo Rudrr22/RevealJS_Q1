@@ -55,12 +55,28 @@ Contact: **24f2004315@ds.study.iitm.ac.in**
 
     <!-- CODE SLIDE -->
     <section>
-      <h3>Python Model Example</h3>
-      <pre><code class="language-python">
-def add(a, b):
-    return a + b
+      <h3 style="font-size: 1.2em;">Manual K-Means Clustering</h3>
+      <pre><code class="language-python" style="font-size: 0.6em; line-height: 1.1em;">
+import numpy as np
 
-print(add(3, 5))
+def assign_clusters(X, k, cluster_centers):
+    z = np.zeros(X.shape[0], dtype=int)
+    for i in range(X.shape[0]):
+        distances = [np.linalg.norm(X[i] - c) for c in cluster_centers]
+        z[i] = np.argmin(distances)
+    return z
+
+def compute_cluster_centers(X, z, k):
+    centers = np.zeros((k, X.shape[1]))
+    for i in range(k):
+        centers[i] = np.mean(X[z == i], axis=0)
+    return centers
+
+# Assuming X and initial cluster_centers are defined
+k = 3
+z = assign_clusters(X, k, cluster_centers)
+new_centers = compute_cluster_centers(X, z, k)
+print("New centers:\n", new_centers)
       </code></pre>
     </section>
 
